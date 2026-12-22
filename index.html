@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Secret Letter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="container">
+    <section class="intro" id="intro">
+      <div class="heart-icon">♡</div>
+      <h1>For Esraa</h1>
+      <p>There's something I want to tell you..</p>
+       <p>تاريخ ميلادي؟</p> 
+
+      <input id="password" type="password"
+        placeholder="Our secret word">
+
+      <button onclick="unlockLetter()">
+        Unlock My Letter ♡
+      </button>
+
+      <p id="error"></p>
+    </section>
+
+    <section class="letter hidden" id="letter">
+      <h1>Dear Esraa ♡</h1>
+      <div id="letterText"></div>
+      <p class="signature">With love, Mohamed ♡</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

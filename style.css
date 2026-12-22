@@ -1,0 +1,110 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #542039, #200817 70%);
+  color: #ffe0ed;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro, .letter {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 40px 25px;
+  border: 1px solid #bd5486;
+  border-radius: 25px;
+  background: rgba(75, 18, 48, .65);
+  box-shadow: 0 0 45px #e94d9b30;
+  backdrop-filter: blur(12px);
+}
+
+h1 {
+  color: #ffadd1;
+  font-size: 38px;
+}
+
+.heart-icon {
+  font-size: 65px;
+  color: #ff83bd;
+  animation: pulse 1.5s infinite;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 25px 0;
+  border: 1px solid #d75b98;
+  border-radius: 12px;
+  background: #2b0c1e;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff8ec5, #d93688);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff8ec5;
+}
+
+.hidden {
+  display: none;
+}
+
+.letter p, #letterText {
+  font-size: 19px;
+  line-height: 2.1;
+}
+
+.signature {
+  color: #ffadd1;
+  margin-top: 35px;
+}
+
+.float-heart {
+  position: fixed;
+  bottom: -40px;
+  color: #ff80bd;
+  pointer-events: none;
+  animation: floatUp 9s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
