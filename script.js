@@ -1,106 +1,75 @@
+const sparkleContainer = document.getElementById('sparkles');
+const confettiContainer = document.getElementById('confetti');
+const gift = document.getElementById('gift');
+const openGiftButton = document.getElementById('openGift');
+const surprise = document.getElementById('birthday-surprise');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ضع هنا محتوى الرسالة
-const loveLetter = [
-    "اسراء ...",
-    "أنا جوايا كلام كتير أوي، وإنتِ لازم تسمعيه قبل ما أقوله.",
-    "أنا قعدت في صراع مع نفسي فترة طويلة، بفكر أقولك ولا مش أقولك، بس قررت أقولك.",
-    "من يوم ما عرفتك يا إسراء، وأنا حسيت إن في حاجة حلوة ظهرت في حياتي.",
-    "من يوم ما عرفتك وأنا بحب أسمعلك وبحب أتكلم معاكي.",
-    "إنتِ إنسانة جميلة جدًا، إنسانة والله بجد مهما أقعد أتكلم عنك عمري ما هعرف أوفيكي حقك.",
-    "جمالك مش في شكلك بس، إنتِ من أكتر الناس اللي قلبهم أبيض ونضيف من جواهم.",
-    "إنسانة جوهرها صعب تلاقيه في أي حد في الزمن ده، إنسانة نادرة.",
-    "وقت ما كان بيمر عليا وقت صعب، كنتِ إنتِ الواحدة اللي بلاقيها جنبي.",
-    "وقتك معايا كان بيفرق معايا جدًا، ومش قدرت ولا عمري هقدر أوفيكي حق ده.",
-    "دايمًا كنتِ بتكوني بر الأمان ليا وقت زعلي.",
-    "ودايمًا بشوفك فرحتي وقت فرحتي، ودايمًا بشوفك السبب فيها.",
-    "وقت ضعفي بشوفك قوتي.",
-    "وقت يأسي بتكوني أملي.",
-    "وقت خنقتي بتكوني هوايا.",
-    "وقت وحدتي بتكوني ونيستي.",
-    "ووقت خوفي بتكوني أماني.",
-    "لو حياتي هتكون رواية، إنتِ هتكوني الحاجة الحلوة اللي فيها.",
-    "ولو فيها أي حاجة حلوة تانية، فإنتِ السبب فيها.",
-    "أنا بقول الكلام ده علشان ما يفوتش الأوان وما ألحقش أقولك.",
-    "إنتِ أجمل إنسانة أنا شوفتها في حياتي، وطول عمرك هتفضلي الوحيدة في عيني.",
-    "أنا ما كنتش عايز أقولك الكلام ده أول ما حسيته، وقررت ما أقولوش علشان أولًا ما تتشتتيش في دراستك.",
-    "حبيت أكون بعيد عنك علشان المشاكل اللي ممكن تحصل ليكي بسببي.",
-    "بس أنا دايمًا بالي مشغول بيكي، وقلبي معاكي، وبدعيلك في كل صلاة.",
-    "دي الحاجة الوحيدة اللي أقدر أعملها من غير ما أكون سبب في أي مشكلة ليكي.",
-    "كل ما توحشيني أقول لنفسي: لأ، إنت كده بتعمل الصح، ليا وليها.",
-    "خوفت أكون سبب مشكلة ليكي.",
-    "وعشان كده فكرت أعبرلك عن كل ده بطريقتي، وبالطريقة اللي تكوني بيها في أمان ومن غير ما تحصل ليكي أي مشكلة بسببي.",
-    "أنا بحبك، وبحبك من زمان جدًا يا إسراء.",
-    "بس خوفي كان مانعني إني أقولك.",
-    "وجودك جنبي كان مصبرني على إني أعترفلك.",
-    "لكن بعد ما بعدتي عرفت قد إيه وجودك فارق معايا.",
-    "كنت خايف أخسرك، وخايف تبعدي عني.",
-    "مش عارف الكلام ده في وقته ولا متأخر، بس يكفيني إنك تكوني بخير.",
-    "المهم إني بحبك، وهفضل أحبك لآخر يوم في عمري. ❤️"
-];
-const secretQuestion = "تاريخ ميلادي ؟";
-const secretAnswer = "22/11/2007";
+function createTwinkle() {
+  const sparkle = document.createElement('span');
+  const isHeart = Math.random() > 0.72;
 
-function unlockLetter() {
-  const answer = document.getElementById("password").value
-    .trim().toLowerCase();
+  sparkle.className = isHeart ? 'heart' : 'sparkle';
+  sparkle.textContent = isHeart ? '♡' : '';
+  sparkle.style.left = `${Math.random() * 100}vw`;
+  sparkle.style.top = `${Math.random() * 100}vh`;
+  sparkle.style.animationDelay = `${Math.random() * 6}s`;
+  sparkle.style.animationDuration = `${8 + Math.random() * 10}s`;
 
-  if (answer !== secretAnswer.toLowerCase()) {
-    document.getElementById("error").textContent =
-      "Try again ♡";
+  if (isHeart) {
+    sparkle.style.fontSize = `${1 + Math.random() * 1.2}rem`;
+  }
+
+  sparkleContainer.appendChild(sparkle);
+  window.setTimeout(() => sparkle.remove(), 19000);
+}
+
+for (let index = 0; index < 30; index += 1) {
+  createTwinkle();
+}
+
+window.setInterval(createTwinkle, 650);
+
+function startCelebration() {
+  const colors = ['#ff6fae', '#ffd166', '#d9b3ff', '#fff4f8', '#ff91bd', '#a7e8d2'];
+
+  for (let index = 0; index < 110; index += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.setProperty('--confetti-color', colors[index % colors.length]);
+    piece.style.setProperty('--confetti-drift', `${(Math.random() - 0.5) * 55}vw`);
+    piece.style.setProperty('--confetti-spin', `${Math.random() * 1080 - 540}deg`);
+    piece.style.setProperty('--fall-duration', `${2.6 + Math.random() * 2.4}s`);
+    piece.style.animationDelay = `${Math.random() * 0.8}s`;
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    confettiContainer.appendChild(piece);
+  }
+}
+
+function openBirthdayGift() {
+  if (gift.getAttribute('aria-expanded') === 'true') {
     return;
   }
 
-  document.getElementById("intro").classList.add("hidden");
-  document.getElementById("letter").classList.remove("hidden");
+  gift.classList.add('open');
+  gift.setAttribute('aria-expanded', 'true');
+  gift.setAttribute('aria-label', 'Ashaa’s birthday gift is open');
+  openGiftButton.hidden = true;
+  surprise.hidden = false;
+  requestAnimationFrame(() => surprise.classList.add('is-visible'));
 
-  let line = 0;
-
-  function showNext() {
-    
-let line = 0;
-let char = 0;
-
-const typingSpeed = 60; // سرعة ظهور الحروف بالمللي ثانية
-const lineDelay = 1200; // الانتظار بين كل فقرة
-
-function showNext() {
-  if (line >= loveLetter.length) return;
-
-  const p = document.createElement("p");
-  document.getElementById("letterText").appendChild(p);
-
-  function typeCharacter() {
-    if (char < loveLetter[line].length) {
-      p.textContent += loveLetter[line][char];
-      char++;
-      setTimeout(typeCharacter, typingSpeed);
-    } else {
-      line++;
-      char = 0;
-      setTimeout(showNext, lineDelay);
-    }
+  if (!reducedMotion) {
+    startCelebration();
   }
 
-  typeCharacter();
+  window.setTimeout(() => {
+    surprise.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }, 300);
 }
 
-showNext();
-
-  }
-
-  showNext();
-}
-
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "float-heart";
-  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 25) + "px";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 9000);
-}
-
-setInterval(createHeart, 650);
+gift.addEventListener('click', openBirthdayGift);
+openGiftButton.addEventListener('click', openBirthdayGift);
